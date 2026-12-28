@@ -1,4 +1,31 @@
-plugins {
-    id 'com.android.application' version '8.7.3' apply false
-    id 'com.google.gms.google-services' version '4.4.2' apply false
+plugins { id 'com.android.application' }
+
+// ينسخ ملف Firebase من جذر المستودع
+def config = rootProject.file('../google-services.json')
+if (config.exists()) copy { from config; into projectDir }
+if (!file('google-services.json').exists()) {
+    throw new GradleException('google-services.json is missing: upload it to the repository root')
+}
+apply plugin: 'com.google.gms.google-services'
+android {
+    namespace 'com.talkzone.app'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.talkzone.app'
+        minSdk 26
+        targetSdk 34
+        versionCode 3
+        versionName '0.3'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+dependencies {
+    implementation platform('com.google.firebase:firebase-bom:33.7.0')
+    implementation 'com.google.firebase:firebase-auth'
+    implementation 'com.google.firebase:firebase-firestore'
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
 }
